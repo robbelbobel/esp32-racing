@@ -16,9 +16,16 @@ static struct car* car_selected = NULL;
 static enum GameState game_state = Menu;
 
 int game_init() {
-    render_init();
-    menu_init();
-    cars_init();
+    int err = render_init();
+    if (err) return 1;
+
+    err = menu_init();
+    if (err) return 1;
+
+    err = cars_init();
+    if (err) return 1;
+    
+    return 0;
 }
 
 int game_tick(int64_t time) {
